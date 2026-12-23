@@ -92,6 +92,7 @@
     if (x + rect.width > window.innerWidth - 10) x = evt.clientX - rect.width - pad;
     if (y + rect.height > window.innerHeight - 10) y = window.innerHeight - rect.height - 10;
     if (y < 8) y = 8;
+    x = Math.max(8, Math.min(x, window.innerWidth - rect.width - 8));
     tooltip.style.left = `${x}px`;
     tooltip.style.top = `${y}px`;
   }
@@ -101,11 +102,19 @@
   }
 
   function bindTooltips(container) {
+    container.addEventListener("scroll", hideTip, { passive: true });
     container.querySelectorAll("[data-tip]").forEach((el) => {
       el.addEventListener("mousemove", (e) => showTip(e, el.getAttribute("data-tip")));
       el.addEventListener("mouseleave", hideTip);
+      el.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "touch" || e.pointerType === "pen") showTip(e, el.getAttribute("data-tip"));
+      });
     });
   }
+  document.addEventListener("pointerdown", (event) => {
+    if (!event.target.closest("[data-tip]")) hideTip();
+  });
+  window.addEventListener("scroll", hideTip, { passive: true });
 
   // ---- Filtering ----
   function getFilteredCube(overrides = {}) {

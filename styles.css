@@ -850,3 +850,69 @@ table.data-table {
   .kpi-grid, .kpi-grid-4 { grid-template-columns: 1fr; }
   .card { padding: 15px; }
 }
+
+/* Tampilan dashboard pada ponsel */
+.mobile-hint { display: none; }
+@media (max-width: 680px) {
+  .mobile-hint {
+    display: block;
+    margin: 0 0 12px;
+    color: var(--ink-muted);
+    font-size: 12px;
+  }
+  .topbar { position: static; }
+  .topbar-inner { padding: 12px 16px; gap: 10px; }
+  .brand-group { gap: 9px; }
+  .brand-title { font-size: 15px; }
+  .brand-sub { font-size: 11px; }
+  .topbar-actions { width: 100%; }
+  .topbar-actions .meta-tag { margin-right: auto; }
+  .controls-inner { padding-block: 12px; }
+  .filter-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 10px;
+    align-items: end;
+  }
+  .filter-field { flex-direction: column; align-items: stretch; gap: 4px; min-width: 0; }
+  .filter-field select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px;
+    font-size: 16px;
+  }
+  .filter-group .btn { min-height: 44px; grid-column: 1 / -1; }
+  .topbar-actions .btn, .seg-btn { min-height: 40px; }
+  .filter-summary { font-size: 12px; overflow-wrap: anywhere; }
+  .tabs-bar { padding-top: 6px; scroll-padding-inline: 16px; }
+  .tab-btn { padding: 12px; min-height: 44px; }
+  .container { padding-top: 18px; padding-bottom: 28px; }
+  .kpi-grid, .kpi-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .kpi-card { padding: 12px 10px; gap: 4px; }
+  .kpi-label { font-size: 10px; overflow-wrap: anywhere; }
+  .kpi-value { font-size: clamp(16px, 4.5vw, 22px); overflow-wrap: anywhere; }
+  .kpi-foot { font-size: 11px; }
+  .grid-2, .grid-2-wide, .grid-3 { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .card { padding: 14px; }
+  .card-header { gap: 8px; }
+  .card-title { font-size: 15px; }
+  .legend-row, .hbar-meta { flex-wrap: wrap; }
+  .seg-group { flex-wrap: wrap; max-width: 100%; }
+  .chart-wrap, .table-wrap {
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .chart-wrap svg { min-width: 440px; }
+  #chartMonthlyTrend svg { min-width: 620px; }
+  #chartWaterfall svg, #chartBranchEbitda svg { min-width: 680px; }
+  .data-table, .cohort-table { min-width: max-content; }
+  .chart-tooltip { max-width: min(240px, calc(100vw - 16px)); }
+  .funnel-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+}
+
+@media (max-width: 360px) {
+  .filter-group, .kpi-grid, .kpi-grid-4 { grid-template-columns: minmax(0, 1fr); }
+  .topbar-actions .meta-tag { width: 100%; }
+}
