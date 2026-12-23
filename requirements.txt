@@ -1,0 +1,3 @@
+# Runtime pipeline uses Python 3.10+ standard library only (zero mandatory runtime dependencies).
+# Optional test runner:
+pytest>=8.0.0

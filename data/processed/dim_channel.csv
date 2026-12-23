@@ -1,0 +1,4 @@
+channel_id,channel_name,channel_group,commission_rate,payment_fee_rate,packaging_cost_idr,settlement_days
+CH-DINE,Dine-In / Takeaway,Direct Retail,0.0,0.012,1500,1
+CH-APP,Delivery App,3P Aggregator,0.2,0.0,4500,5
+CH-B2B,B2B & Online Subs,Direct Digital & Wholesale,0.0,0.02,6500,14

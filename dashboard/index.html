@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KopiNusa Roastery — Executive Sales, Margin &amp; Retention Dashboard</title>
+  <meta name="description" content="FY 2025 executive analytics dashboard for KopiNusa Roastery covering 5 branches and 3 sales channels: unit economics, margin bridge, cohort retention, RFM segmentation, and ETL data quality." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">K</div>
+        <div>
+          <h1 class="brand-title">KopiNusa Roastery — Executive Dashboard</h1>
+          <p class="brand-sub">FY 2025 · 5 Branches · 3 Sales Channels · Star Schema DW Verified</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="meta-tag" id="parityBadge">DW Reconciled</span>
+        <button class="btn" id="btnExportCsv" type="button" title="Export currently filtered monthly view as CSV">Export CSV</button>
+        <button class="btn" id="btnTheme" type="button" aria-label="Toggle light and dark theme">Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="controls-strip" aria-label="Global Dashboard Filters">
+    <div class="controls-inner">
+      <div class="filter-group">
+        <label class="filter-field" for="filterQuarter">
+          Period
+          <select id="filterQuarter">
+            <option value="ALL">Full Year FY 2025</option>
+            <option value="2025-Q1">Q1 (Jan–Mar)</option>
+            <option value="2025-Q2">Q2 (Apr–Jun)</option>
+            <option value="2025-Q3">Q3 (Jul–Sep)</option>
+            <option value="2025-Q4">Q4 (Oct–Dec)</option>
+          </select>
+        </label>
+        <label class="filter-field" for="filterBranch">
+          Branch
+          <select id="filterBranch">
+            <option value="ALL">All 5 Branches</option>
+          </select>
+        </label>
+        <label class="filter-field" for="filterChannel">
+          Channel
+          <select id="filterChannel">
+            <option value="ALL">All 3 Channels</option>
+          </select>
+        </label>
+        <label class="filter-field" for="filterPromo">
+          Pricing
+          <select id="filterPromo">
+            <option value="ALL">All Orders</option>
+            <option value="0">Full Price Only</option>
+            <option value="1">Promo / Discounted</option>
+          </select>
+        </label>
+        <button class="btn" id="btnResetFilters" type="button">Reset</button>
+      </div>
+      <div class="filter-summary" id="filterSummary">Scope: FY 2025 · 5 Branches · 3 Channels</div>
+    </div>
+  </section>
+
+  <nav class="tabs-bar" role="tablist" aria-label="Dashboard Sections">
+    <button class="tab-btn active" role="tab" aria-selected="true" data-tab="overview" id="tab-overview">Executive Overview</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="margin" id="tab-margin">Margin &amp; Channels</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="branches" id="tab-branches">Branch Performance</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="retention" id="tab-retention">Retention &amp; Cohorts</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="products" id="tab-products">Products &amp; RFM</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="dq" id="tab-dq">Data Quality</button>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: EXECUTIVE OVERVIEW -->
+    <section class="tab-panel active" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+      <div class="kpi-grid" id="overviewKpis"></div>
+
+      <div class="grid-2-wide">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Monthly Net Sales &amp; Contribution Margin Trend</h2>
+              <p class="card-sub">Completed orders only · Hover points or bars for exact IDR values</p>
+            </div>
+            <div class="legend-row">
+              <span class="legend-item"><span class="legend-dot" style="background: var(--espresso)"></span>Net Sales</span>
+              <span class="legend-item"><span class="legend-dot" style="background: var(--forest)"></span>Contribution Margin</span>
+              <span class="legend-item"><span class="legend-line" style="background: var(--crema)"></span>CM %</span>
+            </div>
+          </div>
+          <div class="chart-wrap" id="chartMonthlyTrend"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Executive Takeaways</h2>
+              <p class="card-sub">Dynamic highlights for the active filter slice</p>
+            </div>
+          </div>
+          <ul class="insight-list" id="overviewInsights"></ul>
+        </article>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Revenue vs. Margin Share by Channel</h2>
+              <p class="card-sub">Spot top-line volume vs. bottom-line contribution gaps</p>
+            </div>
+          </div>
+          <div id="overviewChannelMix" class="hbar-list"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Order Health &amp; Discount Load</h2>
+              <p class="card-sub">Completed, cancelled, and refunded order breakdown</p>
+            </div>
+          </div>
+          <div class="chart-wrap" id="overviewOrderHealth"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 2: MARGIN & CHANNELS -->
+    <section class="tab-panel" id="panel-margin" role="tabpanel" aria-labelledby="tab-margin">
+      <div class="kpi-grid kpi-grid-4" id="marginKpis"></div>
+
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Unit Economics Waterfall: Gross Sales → Contribution Margin</h2>
+            <p class="card-sub">Every variable deduction reconciled identically to SQLite Star Schema (fact_orders)</p>
+          </div>
+          <div class="legend-row">
+            <span class="legend-item"><span class="legend-dot" style="background: var(--espresso)"></span>Sales / Subtotal</span>
+            <span class="legend-item"><span class="legend-dot" style="background: var(--cherry)"></span>Deductions</span>
+            <span class="legend-item"><span class="legend-dot" style="background: var(--forest)"></span>Profit Total</span>
+          </div>
+        </div>
+        <div class="chart-wrap" id="chartWaterfall"></div>
+      </article>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Channel Unit Economics Scorecard</h2>
+              <p class="card-sub">Filtered by Period, Branch &amp; Pricing</p>
+            </div>
+          </div>
+          <div class="table-wrap" id="tableChannelScorecard"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Promo vs. Full-Price CM% Compression</h2>
+              <p class="card-sub">Compares Net Contribution Margin % with and without discounts</p>
+            </div>
+          </div>
+          <div class="chart-wrap" id="chartPromoImpact"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 3: BRANCH PERFORMANCE -->
+    <section class="tab-panel" id="panel-branches" role="tabpanel" aria-labelledby="tab-branches">
+      <div class="grid-2-wide">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Branch Contribution Margin vs. Fixed Opex (EBITDA Proxy)</h2>
+              <p class="card-sub">Annualized opex prorated proportionally when filtered by quarter</p>
+            </div>
+            <div class="legend-row">
+              <span class="legend-item"><span class="legend-dot" style="background: var(--forest)"></span>Contribution Margin</span>
+              <span class="legend-item"><span class="legend-dot" style="background: var(--crema)"></span>Fixed Opex</span>
+              <span class="legend-item"><span class="legend-dot" style="background: var(--slate-blue)"></span>Est. EBITDA</span>
+            </div>
+          </div>
+          <div class="chart-wrap" id="chartBranchEbitda"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Peak-Hour Order Demand Profile</h2>
+              <p class="card-sub">Completed orders by hour (08:00–21:00 WIB) · Staffing cue</p>
+            </div>
+          </div>
+          <div class="chart-wrap" id="chartHourlyProfile"></div>
+        </article>
+      </div>
+
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Branch Profitability Scorecard</h2>
+            <p class="card-sub">Click headers to sort · Highlights Delivery App share and operating leverage</p>
+          </div>
+        </div>
+        <div class="table-wrap" id="tableBranchScorecard"></div>
+      </article>
+    </section>
+
+    <!-- TAB 4: RETENTION & COHORTS -->
+    <section class="tab-panel" id="panel-retention" role="tabpanel" aria-labelledby="tab-retention">
+      <div class="kpi-grid kpi-grid-4" id="retentionKpis"></div>
+
+      <div class="grid-2-wide">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Monthly Cohort Retention Heatmap (M0 – M11)</h2>
+              <p class="card-sub">Identified loyalty &amp; B2B customers only (GUEST-ANON excluded)</p>
+            </div>
+            <div class="seg-group" role="group" aria-label="Cohort acquisition channel">
+              <button class="seg-btn active" type="button" data-cohort="ALL">All</button>
+              <button class="seg-btn" type="button" data-cohort="CH-B2B">B2B &amp; Subs</button>
+              <button class="seg-btn" type="button" data-cohort="CH-DINE">Dine-In</button>
+              <button class="seg-btn" type="button" data-cohort="CH-APP">Delivery App</button>
+            </div>
+          </div>
+          <div class="table-wrap" id="cohortHeatmapWrap"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Retention Decay Curve by Channel</h2>
+              <p class="card-sub">Eligibility-gated M0 → M6 retention comparison</p>
+            </div>
+            <div class="legend-row">
+              <span class="legend-item"><span class="legend-line" style="background: var(--forest)"></span>B2B</span>
+              <span class="legend-item"><span class="legend-line" style="background: var(--espresso)"></span>Dine-In</span>
+              <span class="legend-item"><span class="legend-line" style="background: var(--crema)"></span>Delivery App</span>
+            </div>
+          </div>
+          <div class="chart-wrap" id="chartRetentionCurve"></div>
+        </article>
+      </div>
+
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Acquisition Channel Retention Summary</h2>
+            <p class="card-sub">Late cohorts excluded from denominators where target month has not elapsed (no right-censoring bias)</p>
+          </div>
+        </div>
+        <div class="table-wrap" id="tableRetentionSummary"></div>
+      </article>
+    </section>
+
+    <!-- TAB 5: PRODUCTS & RFM -->
+    <section class="tab-panel" id="panel-products" role="tabpanel" aria-labelledby="tab-products">
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Category Gross Profit &amp; Margin %</h2>
+              <p class="card-sub">Scoped by Branch &amp; Channel filters</p>
+            </div>
+          </div>
+          <div class="hbar-list" id="categoryMixBars"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">RFM Customer Segmentation (FY 2025 Snapshot)</h2>
+              <p class="card-sub">Customer share vs. Net Sales share · Scoped by Branch &amp; Channel</p>
+            </div>
+          </div>
+          <div class="chart-wrap" id="chartRfmSegments"></div>
+        </article>
+      </div>
+
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Product Margin Performance (18 SKUs)</h2>
+            <p class="card-sub">Click column headers to sort · Filter by category</p>
+          </div>
+          <label class="filter-field" for="filterCategory">
+            Category
+            <select id="filterCategory">
+              <option value="ALL">All Categories</option>
+              <option value="Beverage">Beverage</option>
+              <option value="Roasted Beans">Roasted Beans</option>
+              <option value="Bakery & Food">Bakery &amp; Food</option>
+              <option value="RTD & Merch">RTD &amp; Merch</option>
+            </select>
+          </label>
+        </div>
+        <div class="table-wrap" id="tableProducts"></div>
+      </article>
+    </section>
+
+    <!-- TAB 6: DATA QUALITY -->
+    <section class="tab-panel" id="panel-dq" role="tabpanel" aria-labelledby="tab-dq">
+      <div class="funnel-steps" id="dqFunnel"></div>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Customer Identification Coverage</h2>
+              <p class="card-sub">Anonymous walk-ins mapped to GUEST-ANON so revenue stays exact without biasing cohorts</p>
+            </div>
+          </div>
+          <div id="dqGuestCoverage"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Quarantine &amp; Hygiene Breakdown</h2>
+              <p class="card-sub">Count of records handled by severity level in latest ETL run</p>
+            </div>
+          </div>
+          <div id="dqSeveritySummary" class="hbar-list"></div>
+        </article>
+      </div>
+
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">ETL Data Quality Audit Log (<code>etl_dq_log</code>)</h2>
+            <p class="card-sub">Full traceability of every standardized, imputed, and quarantined record</p>
+          </div>
+          <div class="seg-group" role="group" aria-label="Filter DQ severity">
+            <button class="seg-btn active" type="button" data-dq="ALL">All</button>
+            <button class="seg-btn" type="button" data-dq="QUARANTINE">Quarantine</button>
+            <button class="seg-btn" type="button" data-dq="WARNING">Warning</button>
+            <button class="seg-btn" type="button" data-dq="INFO">Info</button>
+          </div>
+        </div>
+        <div class="table-wrap" id="tableDqLog"></div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer-note">
+    <span>KopiNusa Roastery · Synthetic FY 2025 portfolio case study (deterministic seed <code>2025042</code>).</span>
+    <span>Branch EBITDA proxy excludes HQ G&amp;A, depreciation &amp; tax. All monetary figures in IDR.</span>
+  </footer>
+
+  <div class="chart-tooltip" id="chartTooltip" role="status" aria-hidden="true"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

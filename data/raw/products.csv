@@ -1,0 +1,19 @@
+sku,product_name,category,unit_price_idr,unit_cogs_idr,is_hero
+BEV-001,Es Kopi Susu Nusa,Beverage,28000,8200,1
+BEV-002,Pour Over V60 Single Origin,Beverage,42000,11500,1
+BEV-003,Matcha Oat Latte,Beverage,45000,16800,0
+BEV-004,Cold Brew Citrus Tonic,Beverage,38000,10200,0
+BEV-005,Flat White Double Shot,Beverage,36000,10600,0
+BEV-006,Iced Americano Nusantara,Beverage,25000,5400,0
+BNS-001,Gayo Highland Beans 250g,Roasted Beans,98000,42000,1
+BNS-002,Toraja Sapan Beans 250g,Roasted Beans,105000,46000,0
+BNS-003,Kintamani Honey Beans 250g,Roasted Beans,102000,44000,0
+BNS-004,Flores Bajawa Beans 250g,Roasted Beans,95000,41000,0
+BNS-005,House Blend Espresso 1kg,Roasted Beans,285000,128000,1
+FOD-001,Butter Croissant Artisan,Bakery & Food,32000,13500,0
+FOD-002,Almond Pain au Chocolat,Bakery & Food,38000,16200,0
+FOD-003,Espresso Banana Bread,Bakery & Food,29000,11000,0
+FOD-004,Smoked Beef Quiche,Bakery & Food,46000,20500,0
+RTD-001,RTD Cold Brew Bottle 1L,RTD & Merch,89000,31000,1
+MRC-001,KopiNusa Ceramic Tumbler 350ml,RTD & Merch,165000,72000,0
+MRC-002,V60 Starter Dripper Kit,RTD & Merch,245000,118000,0

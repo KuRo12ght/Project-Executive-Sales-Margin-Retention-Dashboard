@@ -1,0 +1,131 @@
+{
+  "run_timestamp": "2026-12-23T06:46:32+00:00",
+  "raw_counts": {
+    "orders_raw": 23059,
+    "order_items_raw": 49015,
+    "customers_raw": 3902
+  },
+  "loaded_counts": {
+    "fact_orders": 22793,
+    "fact_order_items": 48675,
+    "dim_customer_identified": 3902
+  },
+  "quarantined_counts": {
+    "orders": 266,
+    "order_items": 340
+  },
+  "rules": [
+    {
+      "run_timestamp": "2026-12-23T06:46:32+00:00",
+      "entity_name": "dim_customer",
+      "rule_code": "STD_LOYALTY_TIER",
+      "severity": "INFO",
+      "record_count": 80,
+      "description": "Trimmed and title-cased inconsistent loyalty_tier values."
+    },
+    {
+      "run_timestamp": "2026-12-23T06:46:32+00:00",
+      "entity_name": "fact_orders",
+      "rule_code": "DEDUP_ORDER_ID",
+      "severity": "QUARANTINE",
+      "record_count": 250,
+      "description": "Removed duplicate order_id rows from POS retry extracts."
+    },
+    {
+      "run_timestamp": "2026-12-23T06:46:32+00:00",
+      "entity_name": "fact_orders",
+      "rule_code": "INVALID_DATE",
+      "severity": "QUARANTINE",
+      "record_count": 8,
+      "description": "Quarantined orders with unparseable or out-of-range dates."
+    },
+    {
+      "run_timestamp": "2026-12-23T06:46:32+00:00",
+      "entity_name": "fact_orders",
+      "rule_code": "UNKNOWN_BRANCH",
+      "severity": "QUARANTINE",
+      "record_count": 6,
+      "description": "Quarantined orders referencing unknown branch codes."
+    },
+    {
+      "run_timestamp": "2026-12-23T06:46:32+00:00",
+      "entity_name": "fact_orders",
+      "rule_code": "STD_DATE_FORMAT",
+      "severity": "INFO",
+      "record_count": 2562,
+      "description": "Standardized mixed DD/MM/YYYY and ISO timestamp strings to YYYY-MM-DD."
+    },
+    {
+      "run_timestamp": "2026-12-23T06:46:32+00:00",
+      "entity_name": "fact_orders",
+      "rule_code": "STD_BRANCH_ID",
+      "severity": "INFO",
+      "record_count": 1359,
+      "description": "Normalized whitespace, casing, and hyphenation on branch_id."
+    },
+    {
+      "run_timestamp": "2026-12-23T06:46:32+00:00",
+      "entity_name": "fact_orders",
+      "rule_code": "STD_CHANNEL_ID",
+      "severity": "INFO",
+      "record_count": 1437,
+      "description": "Mapped channel aliases and casing to canonical channel_id."
+    },
+    {
+      "run_timestamp": "2026-12-23T06:46:32+00:00",
+      "entity_name": "fact_orders",
+      "rule_code": "MAP_GUEST_ANON",
+      "severity": "WARNING",
+      "record_count": 7707,
+      "description": "Mapped blank/unlinked customer_id to GUEST-ANON (excluded from retention cohorts)."
+    },
+    {
+      "run_timestamp": "2026-12-23T06:46:32+00:00",
+      "entity_name": "fact_order_items",
+      "rule_code": "DEDUP_ITEM_ID",
+      "severity": "QUARANTINE",
+      "record_count": 292,
+      "description": "Removed duplicate order_item_id records."
+    },
+    {
+      "run_timestamp": "2026-12-23T06:46:32+00:00",
+      "entity_name": "fact_order_items",
+      "rule_code": "ORPHAN_ORDER_ID",
+      "severity": "QUARANTINE",
+      "record_count": 12,
+      "description": "Quarantined line items whose order_id was missing or quarantined."
+    },
+    {
+      "run_timestamp": "2026-12-23T06:46:32+00:00",
+      "entity_name": "fact_order_items",
+      "rule_code": "INVALID_QTY_PRICE",
+      "severity": "QUARANTINE",
+      "record_count": 24,
+      "description": "Quarantined line items with non-positive qty/price or invalid numbers."
+    },
+    {
+      "run_timestamp": "2026-12-23T06:46:32+00:00",
+      "entity_name": "fact_order_items",
+      "rule_code": "DISCOUNT_GT_GROSS",
+      "severity": "QUARANTINE",
+      "record_count": 12,
+      "description": "Quarantined line items where discount exceeded gross line value."
+    },
+    {
+      "run_timestamp": "2026-12-23T06:46:32+00:00",
+      "entity_name": "fact_order_items",
+      "rule_code": "IMPUTED_UNIT_COGS",
+      "severity": "WARNING",
+      "record_count": 760,
+      "description": "Backfilled missing/invalid unit_cogs_idr from dim_product master cost."
+    },
+    {
+      "run_timestamp": "2026-12-23T06:46:32+00:00",
+      "entity_name": "fact_orders",
+      "rule_code": "EMPTY_ORDER_NO_ITEMS",
+      "severity": "QUARANTINE",
+      "record_count": 2,
+      "description": "Quarantined order headers left with zero valid line items."
+    }
+  ]
+}
